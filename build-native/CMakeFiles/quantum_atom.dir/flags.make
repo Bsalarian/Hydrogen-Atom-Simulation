@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/borna/Documents/projects/atom/src
+CXX_INCLUDES = -I/home/borna/Documents/projects/atom/src -I/home/borna/Documents/projects/atom/.
 
-CXX_FLAGS = -g -std=gnu++17
+CXX_FLAGS = -O3 -DNDEBUG -std=gnu++17
 

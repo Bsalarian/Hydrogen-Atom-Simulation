@@ -3,24 +3,23 @@
 #include "gfx/engine.h"
 
 #include <GLFW/glfw3.h>
-#include <algorithm>
 #include <iostream>
+
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#include <emscripten/html5.h>
+#endif
 
 namespace {
 
-constexpr int   kDefaultWidth   = 1280;
-constexpr int   kDefaultHeight  = 720;
-constexpr float kParticleScale  = 0.05f;
+constexpr int   kDefaultWidth  = 1280;
+constexpr int   kDefaultHeight = 720;
+constexpr float kParticleScale = 0.05f;
 
 App gApp;
-double gLastFrameTime = 0.0;
 
 void mainLoopIteration() {
     glfwPollEvents();
-
-    const double now = glfwGetTime();
-    const float dt = std::min(static_cast<float>(now - gLastFrameTime), 0.05f);
-    gLastFrameTime = now;
 
     if (gApp.triggerResample) {
         const bool ok = gApp.particles.sampleWaveFunctionCDF(
@@ -36,7 +35,7 @@ void mainLoopIteration() {
     }
 
     gApp.camera.update();
-    gApp.particles.updateProbabilityCurrent(gApp.quantum.m, dt * gApp.flowSpeed);
+    gApp.particles.updateProbabilityCurrent(gApp.quantum.m, gApp.flowSpeed);
 
     FrameUniforms uniforms{};
     uniforms.view       = gApp.camera.viewMatrix();
@@ -52,6 +51,64 @@ void mainLoopIteration() {
 
 } // namespace
 
+#ifdef __EMSCRIPTEN__
+extern "C" {
+
+EMSCRIPTEN_KEEPALIVE void setN(int n) {
+    QuantumNumbers wanted = gApp.quantum;
+    wanted.n = n;
+    requestQuantumNumbers(gApp, wanted);
+}
+
+EMSCRIPTEN_KEEPALIVE void setL(int l) {
+    QuantumNumbers wanted = gApp.quantum;
+    wanted.l = l;
+    requestQuantumNumbers(gApp, wanted);
+}
+
+EMSCRIPTEN_KEEPALIVE void setM(int m) {
+    QuantumNumbers wanted = gApp.quantum;
+    wanted.m = m;
+    requestQuantumNumbers(gApp, wanted);
+}
+
+EMSCRIPTEN_KEEPALIVE void setCutaway(int state) {
+    gApp.showCrossSection = (state != 0);
+}
+
+EMSCRIPTEN_KEEPALIVE void setParticleCount(int count) {
+    requestParticleCount(gApp, count);
+}
+
+EMSCRIPTEN_KEEPALIVE void setSpeed(float speed) {
+    requestFlowSpeed(gApp, speed);
+}
+
+EMSCRIPTEN_KEEPALIVE int getN() { return gApp.quantum.n; }
+EMSCRIPTEN_KEEPALIVE int getL() { return gApp.quantum.l; }
+EMSCRIPTEN_KEEPALIVE int getM() { return gApp.quantum.m; }
+
+EMSCRIPTEN_KEEPALIVE void resizeViewport(int width, int height) {
+    if (width <= 0 || height <= 0) return;
+    gApp.viewportWidth  = width;
+    gApp.viewportHeight = height;
+    if (gApp.engine && gApp.engine->window) {
+        glfwSetWindowSize(gApp.engine->window, width, height);
+    }
+    glViewport(0, 0, width, height);
+}
+
+EMSCRIPTEN_KEEPALIVE void rotateCamera(float dx, float dy) {
+    gApp.camera.rotate(dx, dy);
+}
+
+EMSCRIPTEN_KEEPALIVE void zoomCamera(float delta) {
+    gApp.camera.zoom(delta);
+}
+
+} // extern "C"
+#endif
+
 int main() {
     gApp.viewportWidth  = kDefaultWidth;
     gApp.viewportHeight = kDefaultHeight;
@@ -63,7 +120,7 @@ int main() {
     gApp.engine = new Engine(
         gApp.viewportWidth,
         gApp.viewportHeight,
-        "Quantum Electron Cloud"
+        "Hydrogen Orbital"
     );
 
     if (!gApp.engine->ok()) {
@@ -74,12 +131,14 @@ int main() {
 
     installInputCallbacks(gApp.engine->window, &gApp);
 
-    gLastFrameTime = glfwGetTime();
-
+#ifdef __EMSCRIPTEN__
+    emscripten_set_main_loop(mainLoopIteration, 0, true);
+#else
     while (!glfwWindowShouldClose(gApp.engine->window)) {
         mainLoopIteration();
     }
-
     delete gApp.engine;
+#endif
+
     return 0;
 }

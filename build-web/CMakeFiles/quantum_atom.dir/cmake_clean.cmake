@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "/home/borna/Documents/projects/atom/index.js"
+  "/home/borna/Documents/projects/atom/index.pdb"
   "CMakeFiles/quantum_atom.dir/src/app/app.cpp.o"
   "CMakeFiles/quantum_atom.dir/src/app/app.cpp.o.d"
   "CMakeFiles/quantum_atom.dir/src/app/callbacks.cpp.o"
@@ -21,8 +23,6 @@ file(REMOVE_RECURSE
   "CMakeFiles/quantum_atom.dir/src/math/wavefunction.cpp.o.d"
   "CMakeFiles/quantum_atom.dir/src/sim/particle_system.cpp.o"
   "CMakeFiles/quantum_atom.dir/src/sim/particle_system.cpp.o.d"
-  "quantum_atom.html"
-  "quantum_atom.pdb"
 )
 
 # Per-language clean rules from dependency scanning.

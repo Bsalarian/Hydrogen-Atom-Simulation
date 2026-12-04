@@ -926,15 +926,14 @@ CMakeFiles/quantum_atom.dir/src/app/main.cpp.o: /home/borna/Documents/projects/a
   /home/borna/Documents/projects/atom/src/glm/vec4.hpp \
   /home/borna/Documents/projects/atom/src/sim/particle.h \
   /home/borna/Documents/projects/atom/src/sim/particle_system.h \
-  /usr/include/GLES3/gl3.h \
-  /usr/include/GLES3/gl3platform.h \
+  /usr/include/GL/gl.h \
+  /usr/include/GL/glext.h \
   /usr/include/GLFW/glfw3.h \
   /usr/include/KHR/khrplatform.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/errno-base.h \
   /usr/include/asm-generic/errno.h \
   /usr/include/assert.h \
-  /usr/include/c++/13/algorithm \
   /usr/include/c++/13/array \
   /usr/include/c++/13/backward/binders.h \
   /usr/include/c++/13/bit \
@@ -1046,7 +1045,6 @@ CMakeFiles/quantum_atom.dir/src/app/main.cpp.o: /home/borna/Documents/projects/a
   /usr/include/c++/13/numeric \
   /usr/include/c++/13/ostream \
   /usr/include/c++/13/pstl/execution_defs.h \
-  /usr/include/c++/13/pstl/glue_algorithm_defs.h \
   /usr/include/c++/13/pstl/glue_numeric_defs.h \
   /usr/include/c++/13/pstl/pstl_config.h \
   /usr/include/c++/13/random \
@@ -1656,8 +1654,8 @@ CMakeFiles/quantum_atom.dir/src/gfx/camera.cpp.o: /home/borna/Documents/projects
   /home/borna/Documents/projects/atom/src/glm/vec2.hpp \
   /home/borna/Documents/projects/atom/src/glm/vec3.hpp \
   /home/borna/Documents/projects/atom/src/glm/vec4.hpp \
-  /usr/include/GLES3/gl3.h \
-  /usr/include/GLES3/gl3platform.h \
+  /usr/include/GL/gl.h \
+  /usr/include/GL/glext.h \
   /usr/include/GLFW/glfw3.h \
   /usr/include/KHR/khrplatform.h \
   /usr/include/alloca.h \
@@ -2110,8 +2108,8 @@ CMakeFiles/quantum_atom.dir/src/gfx/engine.cpp.o: /home/borna/Documents/projects
   /home/borna/Documents/projects/atom/src/glm/vec3.hpp \
   /home/borna/Documents/projects/atom/src/glm/vec4.hpp \
   /home/borna/Documents/projects/atom/src/sim/particle.h \
-  /usr/include/GLES3/gl3.h \
-  /usr/include/GLES3/gl3platform.h \
+  /usr/include/GL/gl.h \
+  /usr/include/GL/glext.h \
   /usr/include/GLFW/glfw3.h \
   /usr/include/KHR/khrplatform.h \
   /usr/include/alloca.h \
@@ -2375,8 +2373,8 @@ CMakeFiles/quantum_atom.dir/src/gfx/engine.cpp.o: /home/borna/Documents/projects
 CMakeFiles/quantum_atom.dir/src/gfx/mesh.cpp.o: /home/borna/Documents/projects/atom/src/gfx/mesh.cpp \
   /home/borna/Documents/projects/atom/src/gfx/gl.h \
   /home/borna/Documents/projects/atom/src/gfx/mesh.h \
-  /usr/include/GLES3/gl3.h \
-  /usr/include/GLES3/gl3platform.h \
+  /usr/include/GL/gl.h \
+  /usr/include/GL/glext.h \
   /usr/include/GLFW/glfw3.h \
   /usr/include/KHR/khrplatform.h \
   /usr/include/alloca.h \
@@ -2602,8 +2600,8 @@ CMakeFiles/quantum_atom.dir/src/gfx/mesh.cpp.o: /home/borna/Documents/projects/a
 CMakeFiles/quantum_atom.dir/src/gfx/shaders.cpp.o: /home/borna/Documents/projects/atom/src/gfx/shaders.cpp \
   /home/borna/Documents/projects/atom/src/gfx/gl.h \
   /home/borna/Documents/projects/atom/src/gfx/shaders.h \
-  /usr/include/GLES3/gl3.h \
-  /usr/include/GLES3/gl3platform.h \
+  /usr/include/GL/gl.h \
+  /usr/include/GL/glext.h \
   /usr/include/GLFW/glfw3.h \
   /usr/include/KHR/khrplatform.h \
   /usr/include/alloca.h \
@@ -3538,13 +3536,9 @@ CMakeFiles/quantum_atom.dir/src/sim/particle_system.cpp.o: /home/borna/Documents
 
 /home/borna/Documents/projects/atom/src/glm/ext/matrix_clip_space.hpp:
 
-/home/borna/Documents/projects/atom/src/color/heatmap.cpp:
-
-/usr/include/GLES3/gl3platform.h:
-
 /home/borna/Documents/projects/atom/src/glm/gtc/constants.inl:
 
-/usr/include/GLES3/gl3.h:
+/home/borna/Documents/projects/atom/src/color/heatmap.cpp:
 
 /home/borna/Documents/projects/atom/src/gfx/mesh.h:
 

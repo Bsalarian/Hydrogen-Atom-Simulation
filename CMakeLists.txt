@@ -21,10 +21,14 @@ set(SOURCES
 add_executable(quantum_atom ${SOURCES})
 
 # Resolves #include "app/app.h", "gfx/engine.h", and <glm/glm.hpp>
-target_include_directories(quantum_atom PRIVATE src)
+target_include_directories(quantum_atom PRIVATE src .)
 
 if(EMSCRIPTEN)
-    set_target_properties(quantum_atom PROPERTIES SUFFIX ".html")
+    set_target_properties(quantum_atom PROPERTIES
+        OUTPUT_NAME "index"
+        SUFFIX ".js"
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}"
+    )
     target_link_options(quantum_atom PRIVATE
         "-sUSE_GLFW=3"
         "-sUSE_WEBGL2=1"
@@ -35,12 +39,9 @@ if(EMSCRIPTEN)
 else()
     find_package(OpenGL REQUIRED)
     find_package(glfw3 REQUIRED)
-    # Remove GLEW below if your gfx/engine.h uses GLAD instead
-    find_package(GLEW REQUIRED)
 
     target_link_libraries(quantum_atom PRIVATE
         OpenGL::GL
         glfw
-        GLEW::GLEW
     )
 endif()

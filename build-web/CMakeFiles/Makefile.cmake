@@ -10,23 +10,14 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/home/borna/Documents/projects/atom/CMakeLists.txt"
   "CMakeFiles/3.28.3/CMakeCXXCompiler.cmake"
   "CMakeFiles/3.28.3/CMakeSystem.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeCXXCompiler.cmake.in"
   "/usr/share/cmake-3.28/Modules/CMakeCXXInformation.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeCommonLanguageInclude.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeDetermineCompiler.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeFindBinUtils.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeGenericSystem.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeInitializeConfigs.cmake"
   "/usr/share/cmake-3.28/Modules/CMakeLanguageInformation.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeSystem.cmake.in"
   "/usr/share/cmake-3.28/Modules/CMakeSystemSpecificInitialize.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake"
-  "/usr/share/cmake-3.28/Modules/CMakeUnixFindMake.cmake"
   "/usr/share/cmake-3.28/Modules/Compiler/CMakeCommonCompilerMacros.cmake"
   "/usr/share/cmake-3.28/Modules/Compiler/Clang-CXX.cmake"
-  "/usr/share/cmake-3.28/Modules/Compiler/Clang-FindBinUtils.cmake"
   "/usr/share/cmake-3.28/Modules/Compiler/Clang.cmake"
   "/usr/share/cmake-3.28/Modules/Compiler/GNU.cmake"
   "/usr/share/emscripten/cmake/Modules/CMakeSystemSpecificInformation.cmake"
@@ -41,8 +32,6 @@ set(CMAKE_MAKEFILE_OUTPUTS
 
 # Byproducts of CMake generate step:
 set(CMAKE_MAKEFILE_PRODUCTS
-  "CMakeFiles/3.28.3/CMakeSystem.cmake"
-  "CMakeFiles/3.28.3/CMakeCXXCompiler.cmake"
   "CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
