@@ -2,26 +2,15 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run atom_render",
+      "name": "Debug quantum_atom (Native)",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${fileDirname}/${fileBasenameNoExtension}",
+      "program": "${workspaceFolder}/build-native/quantum_atom",
       "args": [],
       "stopAtEntry": false,
       "cwd": "${workspaceFolder}",
-      "preLaunchTask": "Build atom_render",
+      "preLaunchTask": "CMake: Configure & Build Native",
       "MIMode": "gdb"
     }
-  ,
-    {
-      "name": "Run quantum_atom",
-      "type": "cppdbg",
-      "request": "launch",
-      "program": "${workspaceFolder}/build/quantum_atom.cpp",
-      "args": [],
-      "stopAtEntry": false,
-      "cwd": "${workspaceFolder}",
-      "preLaunchTask": "Build quantum_atom",
-      "MIMode": "gdb"
-    }]
+  ]
 }

@@ -1,0 +1,3 @@
+/home/borna/Documents/projects/atom/build-web/CMakeFiles/quantum_atom.dir
+/home/borna/Documents/projects/atom/build-web/CMakeFiles/edit_cache.dir
+/home/borna/Documents/projects/atom/build-web/CMakeFiles/rebuild_cache.dir
