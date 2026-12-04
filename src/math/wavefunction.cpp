@@ -45,12 +45,9 @@ double evaluateDensity(double x ,double y, double z, int n, int l, int m, double
     return psi * psi;
 }
 
-
 double computeRMax(int n, double Z) {
     return (n * n + 3.0 * n) / Z * 1.5;
 }
-
-
 
 std::vector<double> buildRadialCDF(int n, int l, double Z, double rMax, int resolution) {
     std::vector<double> cdf(resolution);
@@ -70,7 +67,6 @@ std::vector<double> buildRadialCDF(int n, int l, double Z, double rMax, int reso
     return cdf;
 }
 
-
 std::vector<double> buildPolarCDF(int l, int m, int resolution) {
     std::vector<double> cdf(resolution);
     double sum = 0.0;
@@ -85,7 +81,6 @@ std::vector<double> buildPolarCDF(int l, int m, int resolution) {
     for (double& v : cdf) v /= sum; // Normalize to 1.0
     return cdf;
 }
-
 
 std::vector<double> buildAzimuthalCDF(int m, int resolution) {
     std::vector<double> cdf(resolution);
@@ -104,8 +99,6 @@ std::vector<double> buildAzimuthalCDF(int m, int resolution) {
     for (double& v : cdf) v /= sum;
     return cdf;
 }
-
-
 
 double estimateMaxDensity(int n, int l, int m, double Z,
                           double rMax, std::mt19937& rng) {
