@@ -22,11 +22,13 @@ glm::dvec3 toCartesian(double r, double theta, double phi) {
      };
 }
 
-// inverse-transform sampling: turn a uniform value u [0,1] into a value in our distrubito
+// inverse-transform sampling: turn a uniform value u [0,1] into a value in our distrubiton
+// throw a dart, see which range it lands in. iterator keeps the lowest region.
+// index is how many steps from the start. Or end of list if it is out of bounds.
 double sampleFromCDF(const std::vector<double>& cdf, double range, double u) {
     auto it = std::lower_bound(cdf.begin(), cdf.end(), u);
-    double atomicNum = std::min<double>(std::distance(cdf.begin(), it), cdf.size() -1);
-    return atomicNum * (range / (cdf.size() -1));
+    size_t index = std::min<size_t>(std::distance(cdf.begin(), it), cdf.size() -1);
+    return index * (range / (cdf.size() - 1));
 }
 
 glm::vec3 colorFromDensity(double density, double maxDensity) {

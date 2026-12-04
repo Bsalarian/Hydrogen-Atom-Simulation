@@ -18,23 +18,21 @@ void requestQuantumNumbers(App& app, QuantumNumbers wanted) {
     const QuantumNumbers before = app.quantum;
     app.quantum = wanted;
     enforceLimits(app);
-    if (app.quantum != before) app.needsResample = true;
+    if (app.quantum != before) app.triggerResample = true;
 }
 
 void requestParticleCount(App& app, int wanted) {
     const int before = app.particleCount;
     app.particleCount = wanted;
     enforceLimits(app);
-    if (app.particleCount != before) app.needsResample = true;
+    if (app.particleCount != before) app.triggerResample = true;
 }
 
 void requestFlowSpeed(App& app, float wanted) {
     app.flowSpeed = wanted;
     enforceLimits(app);
-    // No resample: speed only changes the animation, not the cloud itself.
 }
 
 float framingDistance(int n) {
-    // The cloud's radius grows roughly like n², so the camera backs off at the same rate.
     return (float)(n * n + 3.0 * n) * 2.6f;
 }
