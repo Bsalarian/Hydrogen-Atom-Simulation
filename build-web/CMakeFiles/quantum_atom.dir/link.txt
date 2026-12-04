@@ -1,1 +1,0 @@
-/usr/bin/em++ -O3 -DNDEBUG -sUSE_GLFW=3 -sUSE_WEBGL2=1 -sFULL_ES3=1 -sALLOW_MEMORY_GROWTH=1 "-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap']" @CMakeFiles/quantum_atom.dir/objects1.rsp -o /home/borna/Documents/projects/atom/index.js 

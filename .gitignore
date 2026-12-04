@@ -1,0 +1,14 @@
+# CMake build directories
+build/
+build-native/
+build-web/
+
+# Native binaries & object files
+quantum_atom
+2d_atom/atom_render
+*.o
+*.d
+
+# Editor / OS
+.vscode/.ropeproject
+.DS_Store
