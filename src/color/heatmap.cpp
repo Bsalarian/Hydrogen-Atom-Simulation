@@ -13,12 +13,12 @@ glm::vec3 heatmapInferno(float t) {
         {1.00f, {1.00f, 1.00f, 1.00f}},
     };
 
-    int colorCount = sizeof(stops) / sizeof(stops[0]);
+    constexpr int colorCount = sizeof(stops) / sizeof(stops[0]);
 
     t = glm::clamp(t, 0.0f, 1.0f);
     
     for (int i = 0; i < colorCount - 1; ++i) {
-        if (t >= stops[i+1].p) {
+        if (t >= stops[i].p && t <= stops[i + 1].p) {
             float local = (t - stops[i].p) / (stops[i + 1].p - stops[i].p);
             return glm::mix(stops[i].c, stops[i + 1].c, local);
         }
