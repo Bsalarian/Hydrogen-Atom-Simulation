@@ -65,7 +65,8 @@ void UniformCache::init(GLuint program) {
 
     glClearColor(0.06f, 0.09f, 0.12f, 1.0f);
     glEnable(GL_DEPTH_TEST);   // opaque balls: depth test on
-    glDisable(GL_BLEND);       // blending off
+    glEnable(GL_BLEND);       // blending off
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE);
     
 
     program = buildProgram(VERT_SPHERE_BODY, FRAG_SPHERE_BODY);
@@ -73,7 +74,7 @@ void UniformCache::init(GLuint program) {
     uniforms.init(program);
 
     // sphere = buildSphereMesh(1.0f, 12, 12); // the all-mighty ball
-    sphere = buildIcosphereMesh(1.0f);
+    sphere = buildIcosphereMesh(1.0f); // replaced with Icosphere for better performance.
     
 
     // Per-instance attributes live in the sphere's VAO (locations 2 and 3, divisor 1).

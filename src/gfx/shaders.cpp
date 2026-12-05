@@ -40,14 +40,28 @@ void main() {
     if (uCutaway && fragPos.x > 0.0) discard;
 
     vec3 N = normalize(fragNormal);
-    vec3 L = normalize(lightPos - fragPos);
     vec3 V = normalize(viewPos - fragPos);
 
-    float diff    = dot(N, L) * 0.5 + 0.5;              // half-Lambert wrap
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-    vec3  rim     = mix(particleColor, vec3(1.0), 0.5) * fresnel;
+    // Camera-attached key light (slightly above camera) so back-angles never go dark
+    vec3 keyPos = viewPos + vec3(0.0, 25.0, 0.0);
+    vec3 L = normalize(keyPos - fragPos);
 
-    fragColor = vec4(particleColor * diff + rim, 1.0);
+    float ndotl = dot(N, L);
+
+    // 3-band cel shading with soft anti-aliased steps
+    float shade = 0.45;
+    shade += 0.30 * smoothstep(-0.05, 0.05, ndotl);
+    shade += 0.25 * smoothstep(0.55, 0.65, ndotl);
+
+    // Crisp dark silhouette outline to separate overlapping shells
+    float ndotv = max(dot(N, V), 0.0);
+    float outline = smoothstep(0.22, 0.32, ndotv);
+
+    // Highlight the cutaway cross-section plane so nodal rings pop
+    float sliceGlow = (uCutaway && fragPos.x > -0.25) ? 0.25 : 0.0;
+
+    vec3 color = particleColor * shade * outline + vec3(sliceGlow);
+    fragColor = vec4(color, 1.0);
 }
 )glsl";
 
