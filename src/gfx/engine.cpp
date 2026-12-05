@@ -72,7 +72,8 @@ void UniformCache::init(GLuint program) {
     if (!program) { std::cerr << "[ENGINE] shader program failed — see log above\n"; return; }
     uniforms.init(program);
 
-    sphere = buildSphereMesh(1.0f, 12, 12); // the all-mighty ball
+    // sphere = buildSphereMesh(1.0f, 12, 12); // the all-mighty ball
+    sphere = buildIcosphereMesh(1.0f);
     
 
     // Per-instance attributes live in the sphere's VAO (locations 2 and 3, divisor 1).

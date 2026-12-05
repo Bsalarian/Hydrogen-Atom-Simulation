@@ -7,3 +7,4 @@ struct Mesh {
 };
 
 Mesh buildSphereMesh(float radius, int stacks, int sectors);
+Mesh buildIcosphereMesh(float radius);
