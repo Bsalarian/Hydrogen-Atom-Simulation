@@ -21,6 +21,11 @@ App gApp;
 void mainLoopIteration() {
     glfwPollEvents();
 
+    const double now = glfwGetTime();
+    const float dt = std::min(static_cast<float>(now - gApp.lastFrameTime), 0.05f);
+    gApp.lastFrameTime = now;
+
+
     if (gApp.triggerResample) {
         const bool ok = gApp.particles.sampleWaveFunctionCDF(
             gApp.quantum.n,
@@ -35,7 +40,7 @@ void mainLoopIteration() {
     }
 
     gApp.camera.update();
-    gApp.particles.updateProbabilityCurrent(gApp.quantum.m, gApp.flowSpeed);
+    gApp.particles.updateProbabilityCurrent(gApp.quantum.m, gApp.flowSpeed * dt);
 
     FrameUniforms uniforms{};
     uniforms.view       = gApp.camera.viewMatrix();

@@ -9,9 +9,9 @@ namespace limits {
     constexpr int kMinPrincipal = 1;
     constexpr int kMaxPrincipal = 8;
     constexpr int kMinParticles = 1000;
-    constexpr int kMaxParticles = 400000;
+    constexpr int kMaxParticles = 4000000;
     constexpr float kMinFlowSpeed = 0.0f;
-    constexpr float kMaxFlowSpeed = 12.0f;
+    constexpr float kMaxFlowSpeed = 600.0f;
 }
 
 struct QuantumNumbers {
@@ -34,7 +34,8 @@ struct App {
 
     QuantumNumbers quantum;
     int particleCount = 40000;
-    float flowSpeed = 0.085f;
+    float flowSpeed = 5.0f;
+    double lastFrameTime = 0.0;
     bool showCrossSection = false;
     bool triggerResample = true;
 
